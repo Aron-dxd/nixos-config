@@ -2,66 +2,36 @@
   description = "Aron's NixOS config";
 
   inputs = {
+    # Core
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-
-    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
-
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    stylix = {
-      url = "github:danth/stylix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    
-    noctalia = {
-      url = "github:noctalia-dev/noctalia";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    impermanence.url = "github:nix-community/impermanence";
-
+    # System
+    nixos-hardware.url = "github:Aron-dxd/nixos-hardware/dell-vostro-5501";
+    preservation.url = "github:nix-community/preservation";
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    noctavox = {
-      url = "github:Jaxx497/NoctaVox";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # Desktop (cachix branches, no nixpkgs follows)
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
+    luciole.url = "github:noctalia-dev/luciole/cachix";
 
+    # Apps
+    nectarlink.url = "github:thtbee/nectarlink/v0.1.7";
     zen-browser = {
-      url = "github:youwen5/zen-browser-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+      };
     };
   };
 
-  outputs = { nixpkgs, nix-cachyos-kernel, home-manager, impermanence, stylix, sops-nix, ... }@inputs: {
-    nixosConfigurations.hiroshima = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
-      modules = [
-        ./hosts/hiroshima
-        impermanence.nixosModules.impermanence
-        stylix.nixosModules.stylix
-        sops-nix.nixosModules.sops
-        home-manager.nixosModules.home-manager
-        {
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            extraSpecialArgs = { inherit inputs; };
-            users.aron = {
-              imports = [
-                ./home/aron
-              ];
-            };
-          };
-        }
-      ];
-    };
-  };
+  outputs = inputs: import ./flake-outputs.nix inputs;
 }

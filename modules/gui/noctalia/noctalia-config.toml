@@ -1,0 +1,365 @@
+[accessibility]
+font_scale = 1.1000000089406967
+
+[audio]
+enable_overdrive = true
+sound_volume = 0.9999999776482582
+
+[bar.default]
+background_opacity = 0.4999999888241291
+capsule = true
+center = [ "date", "workspaces", "clock" ]
+end = [ "group:g3", "group:g4", "group:g5", "group:g6" ]
+layer = "auto"
+margin_ends = 25
+panel_overlap = 0
+scale = 1.1000000089406967
+shadow = false
+start = [ "group:g2", "group:g1", "media" ]
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g1"
+    members = [ "cpu", "ram", "temp" ]
+    opacity = 1.0
+    padding = 6.0
+
+    [[bar.default.capsule_group]]
+    accordion = true
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g2"
+    members = [ "cat", "privacy" ]
+    opacity = 1.0
+    padding = 6.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g3"
+    members = [ "tray" ]
+    opacity = 1.0
+    padding = 6.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g4"
+    members = [ "network", "bluetooth" ]
+    opacity = 1.0
+    padding = 6.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g5"
+    members = [ "brightness", "volume", "input_volume", "battery" ]
+    opacity = 1.0
+    padding = 6.0
+
+    [[bar.default.capsule_group]]
+    accordion = true
+    accordion_delay_ms = 300
+    accordion_direction = "start"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g6"
+    members = [ "control-center", "session", "cat_2", "notifications", "clipboard" ]
+    opacity = 1.0
+    padding = 6.0
+
+[bluetooth]
+connection_notifications = true
+
+[brightness]
+enable_scheduled_brightness = true
+minimum_brightness = 0.009999999776482582
+scheduled_night_brightness = 0.6999999843537807
+
+[calendar]
+enabled = true
+
+[control_center.calendar]
+show_events_location = true
+show_week_numbers = true
+
+[dock]
+auto_hide_reveal_delay_ms = 100
+background_opacity = 0.4999999888241291
+enabled = true
+launcher_icon = "ghost-2-filled"
+launcher_position = "start"
+reserve_space = false
+smart_auto_hide = true
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 600.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = true
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 660.0
+
+[location]
+auto_locate = true
+
+[lockscreen]
+blur_intensity = 0.3499999921768904
+dnd = true
+fingerprint = false
+grace_period_seconds = 10
+transition = [ "honeycomb" ]
+transition_duration = 1000
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "lockscreen-login-box@eDP-1" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[nightlight]
+enabled = true
+
+[notification]
+history_retention_hours = 1
+max_visible = 3
+
+[osd]
+background_opacity = 0.4999999888241291
+scale = 1.0000000074505806
+
+[plugin_settings."noctalia/screen_recorder"]
+color_range = "full"
+
+[plugins]
+enabled = [ "noctalia/bongocat", "dotnetrob/cat", "noctalia/screen_recorder" ]
+
+[shell]
+font_family = "Josefin Sans"
+launch_apps_as_systemd_services = true
+password_style = "random"
+polkit_agent = true
+screen_time_enabled = true
+telemetry_enabled = true
+umbriel_overview_close_on_launch_enabled = true
+
+    [shell.greeter_sync]
+    auto_sync = true
+
+    [shell.launcher]
+    show_app_actions = true
+
+        [shell.launcher.providers.emoji]
+        global = true
+
+        [shell.launcher.providers.wallpaper]
+        global = true
+
+        [shell.launcher.providers.windows]
+        global = true
+
+    [shell.panel]
+    clipboard_position = "center"
+    floating_offset = 0
+    open_near_click_control_center = true
+    transparency_mode = "soft"
+
+    [shell.screenshot]
+    annotate = true
+    confirm_region = true
+    directory = "/home/aron/Pictures/Screenshots"
+    region_border_width = 0.5
+    skip_annotate_on_copy_save = true
+
+    [[shell.session.actions]]
+    action = "lock"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "1"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "logout"
+    countdown_seconds = 5.0
+    enabled = true
+    shortcut = "2"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "lock_and_suspend"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "3"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "reboot"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "4"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "shutdown"
+    countdown_seconds = 5.0
+    enabled = true
+    shortcut = "5"
+    variant = "destructive"
+
+    [shell.shadow]
+    alpha = 0.4999999888241291
+
+    [shell.window_switcher]
+    mru = true
+    show_all_outputs = false
+    show_count = false
+
+[theme]
+builtin = "Tokyo-Night"
+community_palette = "Oxocarbon"
+source = "wallpaper"
+wallpaper_scheme = "m3-content"
+
+    [theme.templates]
+    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "kitty", "luciole", "qt", "umbriel" ]
+    community_ids = [ "zen-browser", "neovim", "fastfetch", "bat", "eza", "fzf", "yazi" ]
+
+[wallpaper]
+directory = "/home/aron/Pictures/Wallpapers"
+transition_on_startup = true
+
+    [wallpaper.default]
+    path = "/home/aron/Pictures/Wallpapers/sousou-no-frieren-frieren-anime-girls-looking-back-nature-hd-wallpaper-07352eb1d39418f5794f7a26c16a2b4c.jpg"
+
+    [wallpaper.last]
+    path = "/home/aron/Pictures/Wallpapers/sousou-no-frieren-frieren-anime-girls-looking-back-nature-hd-wallpaper-07352eb1d39418f5794f7a26c16a2b4c.jpg"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/aron/Pictures/Wallpapers/sousou-no-frieren-frieren-anime-girls-looking-back-nature-hd-wallpaper-07352eb1d39418f5794f7a26c16a2b4c.jpg"
+
+[widget.bluetooth]
+peek = true
+show_label = true
+
+    [widget.bluetooth.actions]
+    middle = "exec blueman-manager"
+
+[widget.cat]
+type = "dotnetrob/cat:cat"
+
+    [widget.cat.actions]
+    left = "panel-toggle launcher"
+    right = "plugin noctalia/screen_recorder:service all start"
+
+[widget.cat_2]
+input_devices = [ "/dev/input/by-id/usb-Evision_RGB_Keyboard-event-kbd" ]
+type = "noctalia/bongocat:cat"
+
+    [widget.cat_2.actions]
+    left = "panel-toggle control-center home"
+    right = "panel-toggle session"
+
+[widget.clock]
+anchor = false
+
+[widget.control-center]
+enabled = false
+
+[widget.cpu]
+show_value = false
+
+[widget.input_volume]
+hide_when_inactive = true
+
+[widget.media]
+hide_when_idle = true
+hide_when_no_media = true
+rotate_album_art = true
+show_progress = true
+
+[widget.network]
+peek = true
+
+    [widget.network.actions]
+    middle = "exec kitty nmtui"
+
+[widget.phone]
+type = "vladikchi/nectarlink:phone"
+
+[widget.privacy]
+hide_inactive = true
+
+[widget.ram]
+show_value = false
+
+[widget.session]
+enabled = false
+
+[widget.temp]
+show_value = false
+
+[widget.tray]
+drawer = true
+hidden = [ "blueman" ]
+icon_type = "desktop"
+match_adjacent_spacing = true
+peek = true
